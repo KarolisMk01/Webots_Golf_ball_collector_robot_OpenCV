@@ -1,0 +1,425 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/apartment_structure/protos/Wall.proto"
+IMPORTABLE EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Roughcast.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/lights/protos/ConstructionLamp.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation -0.2053521918191283 -0.025279285753374386 0.9783616074984133 3.518073329653269
+  position 7.277038842554762 4.156462142149825 3.646466638597544
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+Floor {
+  size 20 20
+  appearance PBRAppearance {
+    baseColor 0 0.666667 0
+    roughness 1
+    metalness 0
+  }
+}
+Solid {
+  translation -0.355941 0.542569 0.753258
+  rotation 0.9974565388304015 -0.07048220675471112 0.010616575505399373 2.532780257628492
+  children [
+    Shape {
+      appearance PBRAppearance {
+        roughness 1
+        metalness 0
+      }
+      geometry Sphere {
+        radius 0.02
+      }
+    }
+  ]
+  name "Ball"
+  boundingObject Sphere {
+    radius 0.02
+  }
+}
+Solid {
+  translation 0.449331 1.1945 0.11077
+  rotation 0.9976809627311047 -0.06238739766948606 0.027212298983470305 3.05512
+  children [
+    Shape {
+      appearance PBRAppearance {
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.1 0.1 0.1
+      }
+    }
+  ]
+  name "Square"
+  boundingObject Box {
+    size 0.1 0.1 0.1
+  }
+  physics Physics {
+  }
+}
+Solid {
+  translation 0.302549 2.69436 1.01973
+  rotation 0.9976809627311047 -0.06238739766948606 0.027212298983470305 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        roughness 1
+        metalness 0
+      }
+      geometry Cylinder {
+        radius 0.05
+      }
+    }
+  ]
+  name "Pole"
+  boundingObject Cylinder {
+    radius 0.05
+  }
+}
+Solid {
+  translation -0.534465 1.32068 0.111464
+  rotation 0.9976809627311047 -0.06238739766948606 0.027212298983470305 3.05512
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.666667 0.333333 0
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.1 0.1 0.1
+      }
+    }
+  ]
+  name "Brown Square"
+  boundingObject Box {
+    size 0.1 0.1 0.1
+  }
+  physics Physics {
+  }
+}
+Robot {
+  translation 6.79924e-06 0.0500365 0.0295696
+  rotation -0.9831017033426993 0.18306015746211435 -0.0001401236206769247 0.0012381400378645244
+  children [
+    ConstructionLamp {
+      translation 0 0 0.18
+      rotation 0 0 -1 -1.5708053071795867
+    }
+    TouchSensor {
+      translation 0 0.14 0
+      boundingObject Shape {
+        geometry Box {
+          size 0.01 0.01 0.01
+        }
+      }
+    }
+    Solid {
+      translation 2.56914e-07 0.0299999 0.07
+      rotation 8.684229999951365e-07 3.2321499999818985e-06 0.9999999999943996 1.57079
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.333333 0 0
+            metalness 0.2
+          }
+          geometry Box {
+            size 0.1 0.1 0.1
+          }
+        }
+      ]
+      name "camera mount"
+      physics Physics {
+        mass 0.001
+      }
+    }
+    Solid {
+      translation -6.29434e-08 -0.04 0.1
+      rotation 8.684229999951365e-07 3.2321499999818985e-06 0.9999999999943996 1.57079
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.8 0.8 0.8
+            metalness 0.2
+          }
+          geometry Cylinder {
+            height 0.15
+            radius 0.07
+          }
+        }
+      ]
+      name "storage"
+      physics Physics {
+        mass 0.01
+      }
+    }
+    Solid {
+      translation -3.49985e-07 -0.04 0.03
+      rotation 8.684229999951365e-07 3.2321499999818985e-06 0.9999999999943996 1.57079
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 0 0
+            metalness 0.2
+          }
+          geometry Cylinder {
+            height 0.01
+            radius 0.075
+          }
+        }
+      ]
+      name "storage hold"
+      physics Physics {
+        mass 0.001
+      }
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.2 0.4 0.8
+        roughness 0.4
+      }
+      geometry Cylinder {
+        height 0.05
+        radius 0.12
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        position 42.42624003578935
+        anchor 0.09 0 0
+      }
+      device [
+        RotationalMotor {
+          name "left wheel motor"
+        }
+        PositionSensor {
+          name "left wheel sensor"
+        }
+      ]
+      endPoint Solid {
+        translation 0.08999999805942155 -1.0102826714099013e-08 8.561890874322908e-06
+        rotation 8.98378336614119e-10 1 8.974962238529243e-10 1.5500000357477142
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.1 0.1 0.1
+            }
+            geometry Cylinder {
+              height 0.02
+              radius 0.03
+            }
+          }
+        ]
+        boundingObject Cylinder {
+          height 0.02
+          radius 0.03
+        }
+        physics Physics {
+          mass 0.01
+        }
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        position -42.426240036271786
+        anchor -0.09 0 0
+      }
+      device [
+        RotationalMotor {
+          name "right wheel motor"
+        }
+        PositionSensor {
+          name "right wheel sensor"
+        }
+      ]
+      endPoint Solid {
+        translation -0.090000001759283 -9.70148449075392e-09 7.761935689028221e-06
+        rotation -7.981459236577905e-10 0.9999999999999999 -7.638674454090124e-10 1.5500000362413295
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.1 0.1 0.1
+            }
+            geometry Cylinder {
+              height 0.02
+              radius 0.03
+            }
+          }
+        ]
+        boundingObject Cylinder {
+          height 0.02
+          radius 0.03
+        }
+        physics Physics {
+          mass 0.01
+        }
+      }
+    }
+    Solid {
+      translation -2.67949e-07 0.08 4.73705e-08
+      rotation 0.5773509358560258 -0.577349935856137 0.577349935856137 2.09439
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.8 0.8 0.8
+            metalness 0.2
+          }
+          geometry Cylinder {
+            height 0.1
+            radius 0.02
+          }
+        }
+      ]
+      name "vacuum_nozzle"
+      physics Physics {
+        mass 0.01
+      }
+    }
+    Solid {
+      translation 0 0.08 0.06
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.2 0.2 0.2
+            roughness 0.4
+          }
+          geometry Box {
+            size 0.03 0.02 0.02
+          }
+        }
+        Camera {
+          translation -5.19723e-15 -5.31049e-14 5.11104e-17
+          rotation -0.1294279597735375 0.1294279597735375 0.9831056944488314 1.58783
+          fieldOfView 0.9
+          width 640
+          height 480
+          recognition Recognition {
+          }
+        }
+      ]
+    }
+  ]
+  name "VacuumBot"
+  boundingObject Cylinder {
+    height 0.05
+    radius 0.12
+  }
+  physics Physics {
+    mass 1
+  }
+  controller "vacuum_bot_controller"
+  supervisor TRUE
+}
+Wall {
+  translation 9.89 0 0
+  size 0.2 20 2.4
+  appearance Roughcast {
+    colorOverride 0 0.333333 1
+    textureTransform TextureTransform {
+      scale 2.4 1
+    }
+  }
+}
+Wall {
+  translation -9.92 0 0
+  name "wall(1)"
+  size 0.2 20 2.4
+  appearance Roughcast {
+    colorOverride 0 0.333333 1
+    textureTransform TextureTransform {
+      scale 2.4 1
+    }
+  }
+}
+Wall {
+  translation -0.01 9.91 0
+  rotation 0 0 1 1.5707996938995747
+  name "wall(2)"
+  size 0.2 20 2.4
+  appearance Roughcast {
+    colorOverride 0 0.333333 1
+    textureTransform TextureTransform {
+      scale 2.4 1
+    }
+  }
+}
+Wall {
+  translation -0.00993362 -9.89 0
+  rotation 0 0 1 1.5707996938995747
+  name "wall(3)"
+  size 0.2 20 2.4
+  appearance Roughcast {
+    colorOverride 0 0.333333 1
+    textureTransform TextureTransform {
+      scale 2.4 1
+    }
+  }
+}
+DEF GOLF_BALL1 Solid {
+  translation 0.46 1.7 0.5
+  children [
+    Shape {
+      appearance PBRAppearance {
+        roughness 1
+        metalness 0
+      }
+      geometry Sphere {
+        radius 0.02
+      }
+    }
+  ]
+  boundingObject Sphere {
+    radius 0.02
+  }
+  physics Physics {
+  }
+}
+DEF GOLF_BALL3 Solid {
+  translation -0.6 1.88 0.5
+  children [
+    Shape {
+      appearance PBRAppearance {
+        roughness 1
+        metalness 0
+      }
+      geometry Sphere {
+        radius 0.02
+      }
+    }
+  ]
+  name "solid(2)"
+  boundingObject Sphere {
+    radius 0.02
+  }
+  physics Physics {
+  }
+}
+DEF GOLF_BALL2 Solid {
+  translation 1.48 1.88 0.5
+  children [
+    Shape {
+      appearance PBRAppearance {
+        roughness 1
+        metalness 0
+      }
+      geometry Sphere {
+        radius 0.02
+      }
+    }
+  ]
+  name "solid(1)"
+  boundingObject Sphere {
+    radius 0.02
+  }
+  physics Physics {
+  }
+}
